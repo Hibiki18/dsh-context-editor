@@ -1,0 +1,46 @@
+{
+  "name": "dsh-context-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "查看、编辑和精简 DeepSeek Harness 会话上下文，保留原始对话，支持版本恢复和分支。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "test:host": "node scripts/test-host.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "context",
+    "session",
+    "history"
+  ]
+}
